@@ -1,7 +1,7 @@
 #!/bin/bash
-cd $(dirname "$(realpath $0)")
 cd $1
-nasm -felf64 -g -F dwarf -Wall day$1.asm && ld -o solve_day day$1.o
+nasm -Wall -wno-reloc-rel-dword -f elf64 main.asm -o main.o || exit 1
+gcc main.o -o main
 
 shift 1
-./solve_day $@
+./main $@
